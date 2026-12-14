@@ -46,7 +46,9 @@ To resolve a plugin, put this block first in `settings.gradle.kts`.
 ```kotlin
 pluginManagement {
 	repositories {
-		maven("https://maven.vigesco.gg/releases")
+		maven("https://maven.vigesco.gg/releases") {
+			content { includeGroupByRegex("gg[.]vigesco([.].*)?") }
+		}
 		gradlePluginPortal()
 		mavenCentral()
 	}

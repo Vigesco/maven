@@ -66,7 +66,9 @@ export function verifyRun(
 	const source = { repository, commit: run.head_sha, workflowRunId: id };
 	if (run.event === 'workflow_dispatch') {
 		if (operation !== 'plan' || run.head_branch !== 'main')
-			throw Error('Manual staging runs are only valid for plans from main');
+			throw Error(
+				'Manual staging runs are only valid for plans from main. Use plan --run with a main build.',
+			);
 		return { ...source, ref: 'heads/main', version: '0.0.0-dry-run.' + id };
 	}
 	if (!run.head_branch.startsWith('v')) throw Error('Release requires a v-prefixed tag');
