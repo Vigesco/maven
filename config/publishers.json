@@ -1,0 +1,11 @@
+{
+	"vigesco/gradle-conventions": {
+		"id": 1495680286,
+		"workflow": ".github/workflows/release.yml",
+		"coordinates": [
+			"gg.vigesco:gradle-conventions",
+			"gg.vigesco.java:gg.vigesco.java.gradle.plugin",
+			"gg.vigesco.neoforge:gg.vigesco.neoforge.gradle.plugin"
+		]
+	}
+}
