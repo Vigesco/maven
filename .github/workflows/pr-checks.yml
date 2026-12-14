@@ -1,0 +1,23 @@
+name: PR checks
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  # Always runs, with no path filters, so the required check can never stay pending.
+  # Keep this job when adding conditional jobs.
+  pipeline-check:
+    name: pipeline-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: "true"
+
+  pr-title:
+    if: github.event_name == 'pull_request'
+    uses: Vigesco/.github/.github/workflows/pr-title.yml@main
