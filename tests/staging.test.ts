@@ -138,3 +138,11 @@ test('manual staging requires main and cannot supply a publication', () => {
 		/only valid for plans/,
 	);
 });
+
+test('Maven snapshot aliases cannot enter release metadata, but release candidates can', () => {
+	for (const version of ['1.2.3.SnApShOt', '1.2.3-20261214.123456-1']) {
+		assert.throws(() => verifyRun(repo, '12', { ...run, head_branch: 'v' + version }), /Snapshots/);
+	}
+	const candidate = verifyRun(repo, '12', { ...run, head_branch: 'v1.2.3-rc.1' });
+	assert.equal(candidate.version, '1.2.3-rc.1');
+});

@@ -4,11 +4,12 @@ import { createHash } from 'node:crypto';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { z } from 'zod';
 
+// Match the snapshot suffix and timestamp formats recognised by Maven ArtifactUtils.isSnapshot.
 export const versionSchema = z
 	.string()
 	.max(128)
 	.regex(/^[0-9A-Za-z][0-9A-Za-z._+-]*$/)
-	.refine((value) => !/-snapshot$/i.test(value), 'Snapshots are disabled');
+	.refine((value) => !/(?:snapshot|-\d{8}\.\d{6}-\d+)$/i.test(value), 'Snapshots are disabled');
 const jar = fileURLToPath(new URL('../build/maven-artifact.jar', import.meta.url));
 const expected = '0bfd1c121f907642344311d81e4dfd93eba6c24dc712cc0aeae273eb22833022';
 
